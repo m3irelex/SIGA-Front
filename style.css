@@ -1,0 +1,106 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000126;
+    background-image: 
+        radial-gradient(45vw 35vh at 50% 100%, rgba(198, 228, 248, 0.568) 0%, rgba(130, 222, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(75vw 60vh at 50% 105%, rgba(140, 203, 255, 0.568) 0%, transparent 80%),
+        radial-gradient(110vw 70vh at 50% 110%, rgba(10, 130, 228, 0.5) 0%, transparent 85%),
+        radial-gradient(140vw 80vh at 50% 115%, rgba(0, 108, 197, 0.541) 0%, transparent 90%),
+        radial-gradient(180vw 100vh at 50% 120%, rgba(0, 45, 81, 0.445) 0%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    animation: meshMovement 10s ease-in-out infinite alternate;
+}
+
+@keyframes meshMovement {
+    0% {
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+    50% {
+        background-size: 120% 140%, 110% 130%, 130% 120%, 115% 125%, 100% 110%;
+        background-position: 0% 10%, 0% -5%, 0% 15%, 0% -10%, 0% 5%;
+    }
+    100% {
+        background-size: 140% 120%, 130% 110%, 110% 140%, 125% 115%, 110% 100%;
+        background-position: 0% -10%, 0% 15%, 0% -5%, 0% 20%, 0% -5%;
+    }
+}
+
+.divImages {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.logo-icon {
+    height: 40px;
+    width: auto;
+    opacity: 0;
+    animation: 
+        fadeInScale 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        shiftLeft 0.8s 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.logo-text {
+    font-family: 'Montserrat Alternates', sans-serif;; 
+    font-size: 45px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 3px;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-left: 0;
+    animation: revealText 0.8s 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) translateX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+    }
+}
+
+@keyframes shiftLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-5px); 
+    }
+}
+
+@keyframes revealText {
+    0% {
+        width: 0;
+        opacity: 0;
+        padding-left: 0;
+    }
+    100% {
+        width: 150px; 
+        opacity: 1;
+        padding-left: 8px; 
+    }
+}
